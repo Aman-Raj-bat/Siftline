@@ -1,0 +1,365 @@
+/* Astryx sits between Tailwind's base and its utilities, so a class on a component still wins. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "../theme/siftline.css";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-heading: "Schibsted Grotesk Variable", ui-sans-serif, sans-serif;
+  --color-ai: var(--ai);
+  --color-ink: var(--ink);
+  --color-kind-article: var(--kind-article);
+  --color-kind-paper: var(--kind-paper);
+  --color-kind-repository: var(--kind-repository);
+  --color-kind-story: var(--kind-story);
+  --color-soft: var(--soft);
+  --color-reading: var(--reading);
+  --color-positive: var(--positive);
+  --color-warning: var(--warning);
+  --color-raised: var(--raised);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+  Colour has fixed jobs:
+  - pink (--primary) marks the one main action of a page and the current page, and nothing else;
+  - yellow (--ai) marks what the local AI wrote or scored, and nothing else;
+  - four colours (--kind-*) name the kinds of item, always as a square beside the word;
+  - cream (.paper) is the one bright surface of a page: the top pick, or what the AI wrote;
+  - everything else, charts and chosen options included, is bottle green and near-white.
+*/
+:root {
+  color-scheme: dark;
+  --slide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --background: #0c2a21;
+  --foreground: #f3f8f3;
+  --card: #123a2e;
+  --card-foreground: #f3f8f3;
+  --raised: #1a4a3b;
+  --popover: #184739;
+  --popover-foreground: #f3f8f3;
+  --primary: #ff94c8;
+  --primary-foreground: #0a2b22;
+  --secondary: #1f5141;
+  --secondary-foreground: #f3f8f3;
+  --muted: #184739;
+  --muted-foreground: #b5d3c7;
+  --accent: #2b6d59;
+  --accent-foreground: #ffffff;
+  --destructive: #ffa899;
+  --positive: #8fe0a8;
+  --warning: #ffa65c;
+  --border: rgb(243 248 243 / 12%);
+  --input: #5d8a7a;
+  --ring: #ffffff;
+  --ai: #ffdc4a;
+  --soft: #d5e5db;
+  --reading: #123a2e;
+  --chart-1: #d5e5db;
+  --chart-2: #a9cdbd;
+  --chart-3: #7fae9c;
+  --chart-4: #37705f;
+  --chart-5: #1f4a3b;
+  --radius: 0.5rem;
+  --ink: #0a2b22;
+  --kind-article: #f3ead0;
+  --kind-paper: #5fb0f5;
+  --kind-repository: #3fd39a;
+  --kind-story: #ff8a4c;
+  --sidebar: #081f18;
+  --sidebar-foreground: #d5e5db;
+  --sidebar-primary: #ff94c8;
+  --sidebar-primary-foreground: #0a2b22;
+  --sidebar-accent: #123a2e;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #23503f;
+  --sidebar-ring: #ffffff;
+}
+
+/* The bright surface. It swaps the colour roles, so the same components work on it. */
+.paper {
+  --foreground: #0a2b22;
+  --muted-foreground: #47655a;
+  --soft: #1f4538;
+  --secondary: #dfd6b8;
+  --secondary-foreground: #0a2b22;
+  --accent: #d2c8a5;
+  --accent-foreground: #0a2b22;
+  --muted: #e6dcbe;
+  --border: #d5caa8;
+  --color-text-primary: #0a2b22;
+  --color-text-secondary: #47655a;
+  --color-icon-primary: #0a2b22;
+  --color-icon-secondary: #47655a;
+  --color-neutral: #0a2b221f;
+  --color-overlay-hover: #0a2b2214;
+  --color-overlay-pressed: #0a2b2229;
+  --color-tint-hover: #0a2b22;
+  --color-border: #d5caa8;
+  --chart-3: #8b9a7c;
+  --chart-4: #d5caa8;
+  --destructive: #a02f1a;
+  --warning: #8a4300;
+  --ring: #0a2b22;
+  background: #f3ead0;
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/70;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--soft);
+    color: var(--primary-foreground);
+  }
+}
+
+@layer utilities {
+  /* Counts and dates line up in columns. */
+  .figures {
+    font-variant-numeric: tabular-nums;
+  }
+  .display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--chart-3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 120ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .bar {
+    transform-origin: left;
+    transition: transform 500ms var(--slide);
+  }
+  /* A fact of an answer, as it is written. */
+  .rise {
+    animation: rise 200ms var(--slide) backwards;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  /* The sieve fills once, column by column. */
+  .grains g {
+    animation: fall 420ms var(--slide) calc(var(--i) * 12ms) backwards;
+  }
+  @keyframes fall {
+    from {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+  }
+  .just-saved {
+    animation: just-saved 180ms var(--slide);
+  }
+  @keyframes just-saved {
+    40% {
+      transform: scale(1.18);
+    }
+  }
+  /* The logo, only while a collection runs: squares drop, sort into rows, and pass through. */
+  .sifting .square {
+    animation: sift 1.8s var(--slide) calc(var(--i) * 90ms) infinite backwards;
+  }
+  .settling .square {
+    animation: settle 420ms var(--slide) calc(var(--i) * 30ms) backwards;
+  }
+  @keyframes sift {
+    0% {
+      opacity: 0;
+      transform: translate(var(--from), var(--drop));
+    }
+    22% {
+      opacity: 1;
+      transform: translate(var(--from), 0);
+    }
+    40%,
+    72% {
+      opacity: 1;
+      transform: none;
+    }
+    90%,
+    100% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translate(var(--from), var(--drop));
+    }
+  }
+  /* While the model works, squares light up one after another. */
+  .working rect {
+    animation: working 1.5s steps(1) infinite;
+  }
+  @keyframes working {
+    0% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 0.25;
+    }
+  }
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--chart-4) transparent;
+  }
+}
+
+/*
+  Page changes. The page crossfades and rises 8px while the sidebar and the top bar stay as they are.
+  A clicked title keeps its identity and grows into the heading of its item.
+*/
+.topbar {
+  view-transition-name: topbar;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-old(topbar) {
+  display: none;
+}
+::view-transition-new(root),
+::view-transition-new(topbar) {
+  animation: none;
+}
+::view-transition-old(.page-out),
+::view-transition-old(page) {
+  animation: 200ms var(--slide) both leave;
+}
+::view-transition-new(.page-in),
+::view-transition-new(page) {
+  animation: 200ms var(--slide) both arrive;
+}
+::view-transition-group(page) {
+  animation: none;
+}
+::view-transition-group(.title),
+::view-transition-group(item-title) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--slide);
+}
+::view-transition-old(.title),
+::view-transition-new(.title),
+::view-transition-old(item-title),
+::view-transition-new(item-title) {
+  animation-duration: 160ms;
+  width: 100%;
+  height: auto;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .sifting .square,
+  .settling .square,
+  .working rect {
+    animation: none !important;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A switch's label is the name of the setting, so it reads like every other setting's name. */
+@layer components {
+  .astryx-switch-field label { color: var(--foreground); }
+
+  /* Keyboard focus looks the same on a dropdown as on everything else. */
+  [data-astryx-focus-owner="field-box"]:has(button:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* The cursor and the open palette already show where typing goes. */
+  .astryx-command-palette-input, .astryx-command-palette-input input { outline: none; }
+}
