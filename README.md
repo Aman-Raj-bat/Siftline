@@ -6,9 +6,9 @@ Siftline collects new articles, research papers, code projects and discussions f
 
 It is free, needs no account, and uses no cloud AI.
 
-![The Overview page, with the best match first](screenshots/overview.png)
+[![A 40 second tour: the best match on Overview, an AI summary, saving, searching, an answer with sources, and Trends](screenshots/tour.webp)](screenshots/tour.mp4)
 
-*All screenshots show demo mode, where every item is an invented sample.*
+*A 40 second tour. [Open the sharper video](screenshots/tour.mp4) to pause it or watch it full screen. The tour and all screenshots show demo mode, where every item and its summary is an invented sample. The answer in the tour was written by the local AI, with the wait shortened.*
 
 ## Contents
 
@@ -20,12 +20,13 @@ It is free, needs no account, and uses no cloud AI.
 6. [Your first ten minutes](#your-first-ten-minutes)
 7. [Questions and answers](#questions-and-answers)
 8. [How it works inside](#how-it-works-inside)
-9. [AI models and speed](#ai-models-and-speed)
-10. [Configuration](#configuration)
-11. [Known limitations](#known-limitations)
-12. [Roadmap](#roadmap)
-13. [Documentation and tests](#documentation-and-tests)
-14. [License](#license)
+9. [Tech stack](#tech-stack)
+10. [AI models and speed](#ai-models-and-speed)
+11. [Configuration](#configuration)
+12. [Known limitations](#known-limitations)
+13. [Roadmap](#roadmap)
+14. [Documentation and tests](#documentation-and-tests)
+15. [License](#license)
 
 ## The problem
 
@@ -69,6 +70,8 @@ In four steps:
 ### Overview: what is worth reading
 
 The best match of the last day, week or month is on the bright card, with its summary and score. Beside it, the sieve shows one square for each collected item: not read yet, read, and closest to your interests. The colour tells you what kind of thing it is.
+
+![The Overview page, with the best match first](screenshots/overview.png)
 
 ### What is Siftline: the explanation, in the app
 
@@ -212,14 +215,19 @@ flowchart LR
 - **The analysis queue** gives the AI one item at a time. A reply that does not fit the expected format is never stored.
 - **The Research Assistant** finds matching items first, then lets the AI write only from those. Figures that are missing from the cited text are flagged.
 
-| Part | Built with |
-|---|---|
-| Interface | Next.js, React, TypeScript, Tailwind CSS, [Astryx](https://astryx.atmeta.com), Recharts |
-| Backend | Python, FastAPI, SQLAlchemy, Pydantic, APScheduler |
-| Storage and search | SQLite with FTS5 |
-| AI | [Ollama](https://ollama.com) with Qwen3 models |
-
 [docs/architecture.md](docs/architecture.md) explains the design decisions and the security.
+
+## Tech stack
+
+Everything here is free to use.
+
+| Part | Built with | What it does |
+|---|---|---|
+| **Interface** | ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8) ![Astryx](https://img.shields.io/badge/Astryx-0866FF?style=for-the-badge&logo=meta&logoColor=white) ![TanStack Query](https://img.shields.io/badge/TanStack%20Query-B91C1C?style=for-the-badge&logo=reactquery&logoColor=white) ![Lucide](https://img.shields.io/badge/Lucide-C2413B?style=for-the-badge&logo=lucide&logoColor=white) ![Recharts](https://img.shields.io/badge/Recharts-22577A?style=for-the-badge) | The pages, components, charts and icons. Astryx is Meta's component library |
+| **Backend** | ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=FFD43B) ![FastAPI](https://img.shields.io/badge/FastAPI-00796B?style=for-the-badge&logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-C2185B?style=for-the-badge&logo=pydantic&logoColor=white) ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-A61B1B?style=for-the-badge&logo=sqlalchemy&logoColor=white) ![APScheduler](https://img.shields.io/badge/APScheduler-455A64?style=for-the-badge) | The API, the collectors, the checks on every AI reply, and the schedule |
+| **Storage and search** | ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) | One file on your computer, with built-in full-text search (FTS5) |
+| **Local AI** | ![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white) ![Qwen3](https://img.shields.io/badge/Qwen3-5B3FD6?style=for-the-badge) | Runs the models that write summaries, scores and answers |
+| **Tests and packaging** | ![pytest](https://img.shields.io/badge/pytest-0A6E9E?style=for-the-badge&logo=pytest&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-4D7C0F?style=for-the-badge&logo=vitest&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-1D63ED?style=for-the-badge&logo=docker&logoColor=white) | Automatic tests for both halves. The Docker files are not tested yet |
 
 ## AI models and speed
 
