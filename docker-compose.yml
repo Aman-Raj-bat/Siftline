@@ -1,0 +1,28 @@
+# Optional. The normal way to run Siftline on Windows is scripts\start.ps1.
+# Ollama stays on the host, where it can use the GPU.
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8000:8000" # this computer only: Siftline has no login
+    environment:
+      SIFTLINE_OLLAMA_URL: ${SIFTLINE_OLLAMA_URL:-http://host.docker.internal:11434}
+      SIFTLINE_GITHUB_TOKEN: ${SIFTLINE_GITHUB_TOKEN:-}
+      SIFTLINE_DEMO: ${SIFTLINE_DEMO:-false}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - siftline-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  siftline-data:
