@@ -29,7 +29,7 @@ python scripts\benchmark_ollama.py qwen3:4b qwen3:1.7b
 | `app` | Routes. Each page only sets its title and renders a view. |
 | `components/views` | One file per page |
 | `components` | Shared pieces: item cards, filters, charts, states |
-| `components/sift-figure.tsx` | The sieve picture on the Overview, drawn from the pipeline counts, and the ten-square relevance score |
+| `components/sieve.tsx`, `components/squares.tsx` | The sieve picture, drawn from real counts, and the ten-square relevance score |
 | `theme` | Siftline's theme for the Astryx components. Edit `siftline.ts`, then run `npm run theme`. The other files are generated |
 | `hooks/use-siftline.ts` | Every API query and mutation |
 | `types/api.ts` | API types. Keep in step with `backend/app/schemas`. |
