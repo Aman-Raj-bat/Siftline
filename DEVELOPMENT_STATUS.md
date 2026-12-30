@@ -1,12 +1,12 @@
 # Development status
 
-Last updated: 30 December 2026, version 1.0.0
+Last updated: 31 December 2026, version 1.0.0
 
 ## Completed
 
 - **Backend:** database and migrations, four collectors, duplicate detection, scheduler, AI analysis, search, research assistant, trends, saved items, settings, API
 - **Frontend:** Overview, Discover, item detail, Search, Research Assistant, Trends, Saved Items, Sources, Settings, What is Siftline, command menu, notifications, mobile layout. Rebuilt on Astryx on 30 December 2026 to the rules in DESIGN.md
-- **Release:** setup and start scripts, demo mode, Docker files, documentation, screenshots, MIT licence
+- **Release:** setup and start scripts, demo mode, Docker files, documentation, screenshots, Apache 2.0 licence
 
 ## Current state
 
