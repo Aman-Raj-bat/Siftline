@@ -8,7 +8,7 @@ It is free, needs no account, and uses no cloud AI.
 
 [![A 40 second tour: the best match on Overview, an AI summary, saving, searching, an answer with sources, and Trends](screenshots/tour.webp)](screenshots/tour.mp4)
 
-*A 40 second tour. [Open the sharper video](screenshots/tour.mp4) to pause it or watch it full screen. The tour and all screenshots show demo mode, where every item and its summary is an invented sample. The answer in the tour was written by the local AI, with the wait shortened.*
+*A 40 second tour. [Open the sharper video](screenshots/tour.mp4) to pause it or watch it full screen. The tour and the screenshots show real items, collected from the live sources between 24 and 31 December 2026, with summaries and an answer written by the local AI. The wait for the answer is shortened. Headlines and texts belong to their publishers.*
 
 ## Contents
 
