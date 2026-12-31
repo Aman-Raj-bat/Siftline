@@ -69,7 +69,7 @@ In four steps:
 
 ### Overview: what is worth reading
 
-The best match of the last day, week or month is on the bright card, with its summary and score. Beside it, the sieve shows one square for each collected item: not read yet, read, and closest to your interests. The colour tells you what kind of thing it is.
+The best match of the last day, week or month is on the bright card, with its summary and score. Beside it, the sieve shows everything collected as small squares, in three layers: not read yet, read, and closest to your interests. The colour tells you what kind of thing it is.
 
 ![The Overview page, with the best match first](screenshots/overview.png)
 
